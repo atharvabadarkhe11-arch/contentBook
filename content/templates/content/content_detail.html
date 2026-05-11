@@ -1,0 +1,4 @@
+<h1>{{ content.title }}</h1>
+<p>Author: {{ content.author }}</p>
+<p>Published: {{ content.published_date|default:"Not specified" }}</p>
+<a href="{% url 'content-list' %}">Back to list</a>

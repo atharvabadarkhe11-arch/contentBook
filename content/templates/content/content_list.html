@@ -1,0 +1,13 @@
+<h1>Contents</h1>
+<a href="{% url 'content-create' %}">Add New Content</a>
+<ul>
+{% for content in contents %}
+    <li>
+        <a href="{% url 'content-detail' content.pk %}">{{ content.title }}</a> by {{ content.author }} on {{content.published_date}}
+        (<a href="{% url 'content-update' content.pk %}">Edit</a> |
+         <a href="{% url 'content-delete' content.pk %}">Delete</a>)
+    </li>
+{% empty %}
+    <li>No content yet.</li>
+{% endfor %}
+</ul>
